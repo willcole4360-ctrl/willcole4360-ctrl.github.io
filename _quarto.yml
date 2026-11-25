@@ -1,0 +1,24 @@
+project:
+  type: website
+  output-dir: docs
+  
+# ~ additional metadata excluded for brevity ~
+
+website:
+  title: "willcole4360-ctrl.github.io"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - about.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+
+editor: visual
+

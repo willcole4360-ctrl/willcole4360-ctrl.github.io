@@ -1,0 +1,22 @@
+---
+title: "willcole4360-ctrl.github.io"
+---
+
+This is a Quarto website.
+
+To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+
+```{r}
+1 + 1
+```
+
+```         
+usethis::use_git_config(
+  user.name  = "Cole Willardson",
+  user.email = "willcole4360@gmail.com"
+)
+```
+
+- 
+
+- 
