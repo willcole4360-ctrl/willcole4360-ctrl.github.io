@@ -9,8 +9,15 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "willcole4360-ctrl.github.io",
+    "title": "Cole Willardson",
     "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites.\n\n1 + 1\n\n[1] 2\n\n\nusethis::use_git_config(\n  user.name  = \"Cole Willardson\",\n  user.email = \"willcole4360@gmail.com\"\n)"
+    "text": "Student at St. Olaf College  MSCS Department @ St. Olaf College\n\n\nBA in Quantitative Economics with Finance Emphasis and Statistics & Data Science concentration 2027 | St. Olaf College"
+  },
+  {
+    "objectID": "index.html#cole-willardson",
+    "href": "index.html#cole-willardson",
+    "title": "Cole Willardson",
+    "section": "",
+    "text": "Student at St. Olaf College  MSCS Department @ St. Olaf College\n\n\nBA in Quantitative Economics with Finance Emphasis and Statistics & Data Science concentration 2027 | St. Olaf College"
   }
 ]

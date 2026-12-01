@@ -1,22 +1,32 @@
 ---
-title: "willcole4360-ctrl.github.io"
+title: "Cole Willardson"
+toc: false
+about:
+  id: intro-heading
+  template: trestles
+  image: images/cole_face.jpg
+  image-shape: round
+  links:
+    - icon: envelope
+      href: mailto:willar1@stolaf.edu
+    - icon: github
+      href: https://github.com/willcole4360-ctrl
 ---
 
-This is a Quarto website.
+:::{#intro-heading}
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+## Cole Willardson
 
-```{r}
-1 + 1
-```
+Student at St. Olaf College <br>
+[MSCS Department](https://wp.stolaf.edu/mscs/) @ [St. Olaf College](https://wp.stolaf.edu/)
 
-```         
-usethis::use_git_config(
-  user.name  = "Cole Willardson",
-  user.email = "willcole4360@gmail.com"
-)
-```
+### Education
 
-- 
+BA in Quantitative Economics with Finance Emphasis and Statistics & Data Science concentration<br>
+2027 | St. Olaf College
+:::
 
-- 
+### Get in Touch
+
+**Email**: <a href='mailto:willar1@stolaf.edu'>willar1 at stolaf.edu</a>
+
