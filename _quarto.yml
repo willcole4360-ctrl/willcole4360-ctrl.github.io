@@ -1,16 +1,20 @@
 project:
   type: website
   output-dir: docs
-  
-# ~ additional metadata excluded for brevity ~
+
 
 website:
-  title: "willcole4360-ctrl.github.io"
+  title: "Cole Willardson"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - href: Maps.qmd
+        text: Maps
+      - href: Text_analysis.qmd
+        text: Text
+      - href: about.qmd
+        text: About
 
 format:
   html:
@@ -21,4 +25,3 @@ format:
     toc: true
 
 editor: visual
-
