@@ -3,7 +3,6 @@ title: "Maps"
 format: html
 execute:
   warning: false
-  message: false
 ---
 
 ```{r setup, include=FALSE}
