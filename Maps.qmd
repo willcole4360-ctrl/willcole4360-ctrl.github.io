@@ -48,8 +48,11 @@ minimum_wage <- read_csv("data/minimum_wage_by_state.csv") |>
 
 ```
 
+The federal government has not raised its minimum wage since 2009. It also has not established a paid sick leave mandate across employers. Because of this lack of policy, many states have chosen to increase worker compensation by increasing their state minimum wage and/or implementing a paid sick leave mandate.
 
 ##Paid Leave by State
+
+Lets first take a look at paid sick leave laws across U.S. States. KFF has analyzed paid family and sick leave laws as of 2025 and created a useful dataset. For this map, we will only look at paid sick leave. From these maps, we see that paid sick leave is not incredibly common, but certainly present. 
 
 ###Static
 ```{r}
@@ -122,6 +125,8 @@ leaflet(leave_state) |>
 
 
 ##Minimum Wage by State
+
+Minimum wage by state is another interesting metric that varies across states with several states choosing to not have a minimum wage, or simply just comply with the federal minimum wage of $7.25 per hour. From these maps, we see that minimum wage is generally low across the south. We also notice that states with a paid sick leave mandate also tend to have higher minimum wages compared to states without a sick leave mandate.
 
 ### Static
 
