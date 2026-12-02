@@ -1,6 +1,9 @@
 ---
 title: "Maps"
 format: html
+execute:
+  warning: false
+  message: false
 ---
 
 ```{r setup, include=FALSE}
@@ -51,6 +54,9 @@ paid leave
 
 STATIC
 ```{r}
+#| label: fig-sick-leave-Static
+#| fig-cap: "Static map of mandated paid sick leave by state. Source: KFF https://www.kff.org/state-health-policy-data/state-indicator/paid-family-and-sick-leave/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D"
+
 leave_state <-
   left_join(states, leave, by = "name")|>
   filter(name != "Puerto Rico")
@@ -65,11 +71,14 @@ ggplot(data = leave_state) +
   scale_fill_brewer(palette = "YlOrRd",
                     name = "Mandated Paid Sick Leave") 
 
+
+
 ```
 
 INTERACTIVE
 ```{r}
-#| warning: false
+#| label: fig-sick-leave-interactive
+#| fig-cap: "Interactive map of mandated paid sick leave by state. Hover over a state for details Source: KFF https://www.kff.org/state-health-policy-data/state-indicator/paid-family-and-sick-leave/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D"
 
 #add color
 pal <- colorFactor("YlOrRd", domain = leave_state$paid_sick)
@@ -80,6 +89,9 @@ leave_state <- leave_state |>
 
 
 labels <- lapply(leave_state$labels, HTML)
+
+
+
 
 #create plot
 leaflet(leave_state) |>
@@ -113,6 +125,9 @@ Min wage!
 
 STATIC
 ```{r}
+#| label: fig-min_wage-static
+#| fig-cap: "Static map of minimum wage by state as of 2026. Source: Tesseract Research, https://www.researchtesseract.com/minimum-wage-by-state"
+
 wage_state <-
   left_join(states, minimum_wage, by = "name" ) |>
   drop_na(min_wage)
@@ -138,8 +153,8 @@ ggplot(data = wage_state) +
 INTERACTIVE
 
 ```{r}
-#| warning: false
-
+#| label: fig-min_wage-interactive
+#| fig-cap: "Interactive map of minimum wage by state as of 2026. Source: Tesseract Research, https://www.researchtesseract.com/minimum-wage-by-state"
 
 # Continuous yellow-orange-red palette for minimum wage
 pal <- colorNumeric("YlOrRd", domain = wage_state$min_wage) # instead of bins, we use continuous
