@@ -1,17 +1,16 @@
 ---
 title: "SDS 264 Mini-project 1"
 author: "Cole Willardson"
-date: today
+date: 2026-10-09
 format:
-  pdf:
+  html:
     code-overflow: wrap
     number-sections: false
-    fig-width: 5
-    fig-height: 3.5
-    geometry:
-      - margin=1in
-    warning: false
-    message: false
+    fig-width: 7
+    fig-height: 4.5
+execute:
+  warning: false
+  message: false
 ---
 
 For this project, I apply text frequency and sentiment analysis to Warren Buffett's letters to shareholders from 1977 to 2024. Buffett's is considered the "Oracle of Omaha," and his annual letters hold weight to investors. He only recently stepped down as chairman of Berkshire Hathaway this year, at the age of 96. Over time, these letters offer insights on Buffett's thinking. As a result, the letters offer an interesting data set to analyze. My analysis focuses on two main areas. First, sentiment, and second, "Buffettisms." In the second category, I review accounting terms, market stress terms, classic terms, and the word count over time.

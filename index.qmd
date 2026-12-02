@@ -10,13 +10,15 @@ about:
     - icon: envelope
       href: mailto:willar1@stolaf.edu
     - icon: github
-      href: https://github.com/willcole4360-ctrl
+      href: https://github.com/willcole4360-ctrl    
+    - icon: linkedin
+      href: https://www.linkedin.com/in/cole-willardson-a82141297
 ---
 
 ::: {#intro-heading}
 ## Cole Willardson
 
-Student at St. Olaf College <br> [MSCS Department](https://wp.stolaf.edu/mscs/) \@ [St. Olaf College](https://wp.stolaf.edu/)
+Student at St. Olaf College <br>  [Economics Department](https://wp.stolaf.edu/economics/) [MSCS Department](https://wp.stolaf.edu/mscs/) \@ [St. Olaf College](https://wp.stolaf.edu/)
 
 ### Education
 

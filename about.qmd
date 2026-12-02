@@ -1,5 +1,43 @@
 ---
-title: "About"
+title: "Cole Willardson"
+image: images/profile.jpg
+about:
+  template: trestles
+  image-shape: rounded
+  image-width: 14em
+  links:
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/cole-willardson-a82141297
+    - icon: github
+      text: GitHub
+      href: https://github.com/willcole4360-ctrl
+    - icon: envelope
+      text: Email
+      href: mailto:willar1@stolaf.edu
 ---
 
-Hi! I'm Cole and this is my awesome data science website.
+Hi, I'm Cole. I'm a senior at St. Olaf College studying **Quantitative Economics** with a **finance** emphasis and a concentration in **Statistics & Data Science**. I'm interested in where data, finance, and communication meet: using quantitative tools to answer real economic questions, then *hopefully* explaining the results clearly.
+
+This site will collect my data science and economics projects from coursework and independent research.
+
+## Education
+
+**St. Olaf College** | Northfield, MN
+B.A. in Quantitative Economics, Finance Emphasis | Expected May 2027
+Concentration in Statistics & Data Science
+
+## Experience
+
+**Federal Reserve Bank of Minneapolis** | Minneapolis, MN
+Summer Intern (returning) | Public Affairs, Credit, and Statistics teams
+
+## Interests
+
+- Quantitative finance and macroeconomics
+- Data visualization and storytelling with data
+- Real estate and personal finance analysis
+
+Outside of class, I play in St. Olaf's **Norseman Band**.
+
+Feel free to reach out about data, economics, or anything on this site.
