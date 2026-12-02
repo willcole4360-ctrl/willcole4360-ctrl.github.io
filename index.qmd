@@ -13,20 +13,16 @@ about:
       href: https://github.com/willcole4360-ctrl
 ---
 
-:::{#intro-heading}
-
+::: {#intro-heading}
 ## Cole Willardson
 
-Student at St. Olaf College <br>
-[MSCS Department](https://wp.stolaf.edu/mscs/) @ [St. Olaf College](https://wp.stolaf.edu/)
+Student at St. Olaf College <br> [MSCS Department](https://wp.stolaf.edu/mscs/) \@ [St. Olaf College](https://wp.stolaf.edu/)
 
 ### Education
 
-BA in Quantitative Economics with Finance Emphasis and Statistics & Data Science concentration<br>
-2027 | St. Olaf College
+BA in Quantitative Economics with Finance Emphasis and Statistics & Data Science concentration<br> 2027 \| St. Olaf College
 :::
 
 ### Get in Touch
 
 **Email**: <a href='mailto:willar1@stolaf.edu'>willar1 at stolaf.edu</a>
-

@@ -1,0 +1,180 @@
+---
+title: "Maps"
+format: html
+---
+
+```{r setup, include=FALSE}
+
+library(tidyverse)
+library(htmltools)
+library(glue)
+library(leaflet)
+library(sf) 
+library(scales)
+
+states <- read_sf("https://rstudio.github.io/leaflet/json/us-states.geojson") |>
+  select(name, geometry)
+
+paid_leave <-
+  read_csv("data/paid_leave.csv")
+
+# paid leave data
+leave <- paid_leave |>
+  mutate( raw = `Title: State Policies on Paid Family and Sick Leave | KFF State Health Facts`)|>
+  slice(-(1:3))|>
+  mutate(raw = str_squish(raw)) |>
+slice(-(52:75))|>
+  mutate(
+    location      = str_split_i(raw, ",", 1), #clean data, str_split_i grabs the i position in a string using the comma seperator. 
+    paid_family   = str_split_i(raw, ",", 2),
+    paid_sick     = str_split_i(raw, ",", 3),
+    any_paid_time = str_split_i(raw, ",", 4),
+    footnotes     = str_split_i(raw, ",", 5)           
+  ) |>
+  select(location, paid_sick)|>
+  rename(name = location) 
+
+
+#min wage data
+minimum_wage <- read_csv("data/minimum_wage_by_state.csv") |>
+  rename(min_wage = `Minimum wage (US dollars)`,
+         name = State) |>
+  select(-Rank)
+
+
+
+
+```
+
+
+paid leave
+
+STATIC
+```{r}
+leave_state <-
+  left_join(states, leave, by = "name")|>
+  filter(name != "Puerto Rico")
+
+ggplot(data = leave_state) + 
+  geom_sf(
+    aes(fill = paid_sick), 
+    colour = "white", 
+    linetype = 2
+  ) + 
+  theme_void() +  
+  scale_fill_brewer(palette = "YlOrRd",
+                    name = "Mandated Paid Sick Leave") 
+
+```
+
+INTERACTIVE
+```{r}
+#| warning: false
+
+#add color
+pal <- colorFactor("YlOrRd", domain = leave_state$paid_sick)
+
+#add labels
+leave_state <- leave_state |>
+  mutate(labels = str_c("Does", name, "mandate paid sick time off?", paid_sick, sep = " "))
+
+
+labels <- lapply(leave_state$labels, HTML)
+
+#create plot
+leaflet(leave_state) |>
+  setView(-96, 37.8, 4) |>
+  addTiles() |>
+  addPolygons(
+  fillColor = ~pal(paid_sick),
+  weight = 2,
+    opacity = 1,
+    color = "white",
+    dashArray = "3",
+    fillOpacity = 0.7,
+    highlightOptions = highlightOptions(
+      weight = 5,
+      color = "#666",
+      dashArray = "",
+      fillOpacity = 0.7,
+      bringToFront = TRUE),
+    label = labels,
+    labelOptions = labelOptions(
+      style = list("font-weight" = "normal", padding = "3px 8px"),
+      textsize = "15px",
+      direction = "auto")) |>
+  addLegend(pal = pal, values = ~paid_sick, opacity = 0.7, title = "Paid Sick Leave",
+    position = "bottomright")
+
+```
+
+
+Min wage!
+
+STATIC
+```{r}
+wage_state <-
+  left_join(states, minimum_wage, by = "name" ) |>
+  drop_na(min_wage)
+
+#
+ggplot(data = wage_state) + 
+  geom_sf(
+    aes(fill = min_wage), 
+    colour = "white", 
+    linetype = 2
+  ) + 
+  theme_void() +  
+  scale_fill_distiller( # for continuous data, not bins
+    palette = "YlOrRd",
+    direction = 1,          #darker = higer wage, if -1, then lighter = higher
+    labels = label_dollar(), # put a $ on the legend
+    name = "Minimum wage" # name legend
+  )
+```
+
+
+
+INTERACTIVE
+
+```{r}
+#| warning: false
+
+
+# Continuous yellow-orange-red palette for minimum wage
+pal <- colorNumeric("YlOrRd", domain = wage_state$min_wage) # instead of bins, we use continuous
+
+#labels
+wage_state <- wage_state |>
+  mutate(labels = str_c(name, ": ", "$", (min_wage), " / hour"))
+
+
+labels <- lapply(wage_state$labels, HTML)
+
+
+leaflet(wage_state) |>
+  setView(-96, 37.8, 4) |>
+  addTiles() |>
+  addPolygons(
+    fillColor = ~pal(min_wage),
+    weight = 2,
+    opacity = 1,
+    color = "white",
+    dashArray = "3",
+    fillOpacity = 0.7,
+    highlightOptions = highlightOptions(
+      weight = 5,
+      color = "#666",
+      dashArray = "",
+      fillOpacity = 0.7,
+      bringToFront = TRUE),
+    label = labels,
+    labelOptions = labelOptions(
+      style = list("font-weight" = "normal", padding = "3px 8px"),
+      textsize = "15px",
+      direction = "auto")) |>
+  addLegend(pal = pal, values = ~min_wage, opacity = 0.7,
+    title = "Minimum wage",
+    labFormat = labelFormat(prefix = "$"), # apply $ to legend
+    position = "bottomright")
+```
